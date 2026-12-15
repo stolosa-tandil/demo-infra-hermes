@@ -11,17 +11,32 @@
  */
 
 :root {
-  /* colors */
+  /* colors — Infracommerce */
+  --brand-purple: #3f3354;
+  --brand-deep-purple: #452d55;
+  --brand-medium-purple: #514564;
+  --brand-muted-purple: #5a516f;
+  --accent-violet: #7a6cff;
+  --accent-indigo: #667eea;
+  --accent-pink: #e52862;
+  --accent-orange: #ffac48;
+  --accent-green: #32cc7e;
+  --accent-cyan: #43bdde;
+  --lavender: #f4f2f7;
+  --lavender-mid: #ded9e8;
+  --caption-gray: #718096;
+  --rainbow-gradient: linear-gradient(90deg, #e52862 0%, #e54848 16%, #ffac48 33%, #ffd93d 50%, #32cc7e 66%, #43bdde 83%, #7a6cff 100%);
   --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  --light-color: var(--lavender);
+  --dark-color: var(--brand-medium-purple);
+  --text-color: var(--brand-purple);
+  --link-color: var(--accent-violet);
+  --link-hover-color: var(--brand-deep-purple);
 
   /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  --body-font-family: poppins, poppins-fallback, 'Helvetica Neue', arial, sans-serif;
+  --heading-font-family: poppins, poppins-fallback, 'Helvetica Neue', arial, sans-serif;
+  --eyebrow-font-family: roboto, roboto-fallback, arial, sans-serif;
 
   /* body sizes */
   --body-font-size-m: 22px;
@@ -41,6 +56,12 @@
 }
 
 /* fallback fonts */
+@font-face {
+  font-family: poppins-fallback;
+  size-adjust: 112%;
+  src: local('Arial');
+}
+
 @font-face {
   font-family: roboto-condensed-fallback;
   size-adjust: 88.82%;
@@ -77,7 +98,13 @@ body {
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
+  font-weight: 300;
   line-height: 1.6;
+}
+
+strong,
+b {
+  font-weight: 700;
 }
 
 body.appear {
@@ -107,8 +134,9 @@ h6 {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--brand-deep-purple);
   scroll-margin: 40px;
 }
 
@@ -199,8 +227,8 @@ button.button:disabled {
 
 a.button.primary,
 button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
+  border-color: var(--accent-violet);
+  background-color: var(--accent-violet);
   color: var(--background-color);
 }
 
@@ -208,9 +236,9 @@ a.button.primary:hover,
 a.button.primary:focus-visible,
 button.button.primary:hover,
 button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
+  border-color: var(--brand-purple);
+  background-color: var(--brand-purple);
+  color: var(--background-color);
 }
 
 a.button.primary[aria-disabled="true"],
@@ -322,4 +350,23 @@ main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
+}
+
+main .section.dark {
+  background-color: var(--brand-purple);
+  color: white;
+  margin: 0;
+  padding: 40px 0;
+}
+
+main .section.dark h1,
+main .section.dark h2,
+main .section.dark h3 {
+  color: white;
+}
+
+/* Infracommerce signature rainbow bar */
+.rainbow-bar {
+  height: 6px;
+  background: var(--rainbow-gradient);
 }

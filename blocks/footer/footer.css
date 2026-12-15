@@ -1,20 +1,40 @@
 footer {
-  background-color: var(--light-color);
+  position: relative;
+  background-color: var(--brand-purple);
+  color: white;
   font-size: var(--body-font-size-xs);
+  font-weight: 300;
+}
+
+footer::before {
+  content: '';
+  display: block;
+  height: 6px;
+  background: var(--rainbow-gradient);
 }
 
 footer .footer > div {
   margin: auto;
   max-width: 1200px;
-  padding: 40px 24px 24px;
+  padding: 40px 24px 24px 80px;
+  background: url('../../icons/infracommerce-isologo.png') 24px 36px / 36px 36px no-repeat;
 }
 
 footer .footer p {
   margin: 0;
 }
 
+footer a:any-link {
+  color: var(--lavender-mid);
+}
+
+footer a:hover {
+  color: white;
+}
+
 @media (width >= 900px) {
   footer .footer > div {
-    padding: 40px 32px 24px;
+    padding: 40px 32px 24px 88px;
+    background-position: 32px 36px;
   }
 }
